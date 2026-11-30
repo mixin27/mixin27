@@ -1,5 +1,6 @@
 import { MdxLayout } from "@/components/mdx/mdx-layout"
 import { getAllContent, getContentBySlug } from "@/lib/mdx"
+import { SITE_OG_IMAGE } from "@/lib/og"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: title,
       type: "article",
       publishedTime: updatedAt,
+      images: [{ url: SITE_OG_IMAGE }],
     },
     twitter: { card: "summary_large_image", title, description: title },
   }

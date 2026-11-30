@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { type Metadata } from "next";
 import { getAllContent, getContentBySlug } from "@/lib/mdx";
+import { SITE_OG_IMAGE } from "@/lib/og";
 import { MdxLayout } from "@/components/mdx/mdx-layout";
 
 interface Props {
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "article",
       publishedTime: date,
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [{ url: image ?? SITE_OG_IMAGE }],
     },
     twitter: { card: "summary_large_image", title, description },
   };

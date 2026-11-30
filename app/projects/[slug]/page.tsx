@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation"
 import { type Metadata } from "next"
 import { getAllContent, getContentBySlug } from "@/lib/mdx"
+import { SITE_OG_IMAGE } from "@/lib/og"
 import { MdxLayout } from "@/components/mdx/mdx-layout"
 import { projects } from "@/data/projects"
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [{ url: image ?? SITE_OG_IMAGE }],
     },
   }
 }

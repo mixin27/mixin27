@@ -5,53 +5,39 @@ interface KztLogoProps {
 }
 
 /**
- * Original abstract geometric emblem — inspired by tech / Wakanda aesthetic.
- * NOT a reproduction of any Marvel IP. All shapes are original.
+ * Orbit K — the personal mark. Same system as the Aetheria Tech "Orbit A"
+ * (open ring, orbiting accent dot, rounded glyph inside), with a K.
+ * Ring and K follow the text colour; the dot uses the site's purple accent
+ * (static files use #8B5CF6).
+ * Static files live in public/brand/orbit-k.
  */
 export function KztLogo({ className }: KztLogoProps) {
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="6 6 52 52"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={cn("text-(--app-accent-primary)", className)}
+      className={cn("text-foreground", className)}
       aria-hidden="true"
     >
-      {/* Outer hexagonal frame */}
-      <polygon
-        points="20,2 36,12 36,28 20,38 4,28 4,12"
-        fill="none"
+      <circle
+        cx="32"
+        cy="32"
+        r="22"
         stroke="currentColor"
-        strokeWidth="1.5"
-        opacity="0.6"
+        strokeWidth="5.5"
+        strokeDasharray="112 26"
+        strokeLinecap="round"
+        transform="rotate(-62 32 32)"
       />
-      {/* Inner geometric claw form - abstract tech mark */}
+      <circle cx="49" cy="18" r="5.5" fill="var(--app-accent-primary)" />
       <path
-        d="M20 8 L14 16 L16 22 L20 20 L24 22 L26 16 Z"
-        fill="currentColor"
-        opacity="0.9"
-      />
-      {/* Side accent lines */}
-      <line
-        x1="10"
-        y1="14"
-        x2="14"
-        y2="18"
+        d="M25 20.5 V43.5 M39.5 20.5 L26.8 32 L39.5 43.5"
         stroke="currentColor"
-        strokeWidth="1.2"
-        opacity="0.5"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <line
-        x1="30"
-        y1="14"
-        x2="26"
-        y2="18"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        opacity="0.5"
-      />
-      {/* Bottom node */}
-      <circle cx="20" cy="28" r="2.5" fill="currentColor" opacity="0.7" />
     </svg>
   )
 }
