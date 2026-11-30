@@ -23,6 +23,8 @@ const fontMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
+  // Resolves app/opengraph-image.png and other metadata URLs to absolute ones.
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: `${siteConfig.name} - ${siteConfig.role}`,
     template: `%s | ${siteConfig.name}`,
