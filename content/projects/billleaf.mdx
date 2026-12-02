@@ -5,6 +5,8 @@ date: "2026-11-14"
 tech: ["TypeScript", "Next.js", "React", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "Better Auth", "BullMQ", "Valkey", "TanStack Query", "Zustand", "Zod", "Expo", "React Native", "Server-Sent Events", "Playwright"]
 github: "https://github.com/mixin27/billleaf"
 live: "https://billleaf.com"
+appStore: "https://apps.apple.com/us/app/billleaf/id6841449930"
+playStore: "https://play.google.com/store/apps/details?id=com.billleaf.app"
 status: "in-progress"
 image: "/images/projects/billleaf/logo.png"
 ---
@@ -13,8 +15,8 @@ image: "/images/projects/billleaf/logo.png"
 
 <div align="center">
 
-| [Website](https://billleaf.com) | [GitHub](https://github.com/mixin27/billleaf) | [Documentation](https://docs.billleaf.com) |
-| --- | --- | --- |
+| [Website](https://billleaf.com) | [App Store](https://apps.apple.com/us/app/billleaf/id6841449930) | [Google Play](https://play.google.com/store/apps/details?id=com.billleaf.app) | [GitHub](https://github.com/mixin27/billleaf) | [Documentation](https://docs.billleaf.com) |
+| --- | --- | --- | --- | --- |
 
 [Overview](#-overview) • [Screenshots](#-screenshots) • [Features](#-features) • [Architecture](#%EF%B8%8F-architecture) • [Engineering](#-engineering-highlights)
 
@@ -34,7 +36,7 @@ Client → Quote → Contract → Project → Time → Invoice → Payment → R
 
 An accepted quote becomes a contract, a project or an invoice. Billable time and expenses turn into invoice lines. Recording a payment issues a receipt. Clients answer quotes, sign contracts and see their invoices in a portal, and the mobile app covers the work done away from a desk: the timer, receipts for expenses, and getting paid.
 
-It's an open-source project I'm building on my own: the API, the web app, the mobile app, the docs site and the end-to-end tests. The web app is live at [billleaf.com](https://billleaf.com), and the mobile app is on its way to the App Store and Google Play.
+It's an open-source project I'm building on my own: the API, the web app, the mobile app, the docs site and the end-to-end tests. The web app is live at [billleaf.com](https://billleaf.com), and the mobile app is on the [App Store](https://apps.apple.com/us/app/billleaf/id6841449930) and [Google Play](https://play.google.com/store/apps/details?id=com.billleaf.app).
 
 ---
 
@@ -42,15 +44,17 @@ It's an open-source project I'm building on my own: the API, the web app, the mo
 
 ### Web app
 
-From a demo workspace in the web app.
+From the same demo workspace, in the web app.
 
-![Home dashboard with what's outstanding, time this week and project budgets](/images/projects/billleaf/screenshots/web_01_dashboard.png)
+![Home with what's outstanding and overdue, time this week, payments received and a running timer](/images/projects/billleaf/screenshots/web_01_dashboard.png)
 
-![An issued invoice with a credit note and refunded payments](/images/projects/billleaf/screenshots/web_02_invoice.png)
+![A part-paid invoice with its payment and the amount still due](/images/projects/billleaf/screenshots/web_02_invoice.png)
 
-![A project with its time, costs, budget and task board](/images/projects/billleaf/screenshots/web_03_project.png)
+![A project with its time, billable amount, profit and task board](/images/projects/billleaf/screenshots/web_03_project.png)
 
-![Profit and loss, expenses by category and a tax summary](/images/projects/billleaf/screenshots/web_04_reports.png)
+![A cashbook with cash in and out and a running balance](/images/projects/billleaf/screenshots/web_04_cashbook.png)
+
+![The time tracker with a running timer and the week's entries](/images/projects/billleaf/screenshots/web_05_time.png)
 
 ### Mobile app
 

@@ -204,6 +204,8 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/mixin27/billleaf",
       live: "https://billleaf.com",
+      appStore: "https://apps.apple.com/us/app/billleaf/id6841449930",
+      playStore: "https://play.google.com/store/apps/details?id=com.billleaf.app",
     },
     image: "/images/projects/billleaf/logo.png",
   },
