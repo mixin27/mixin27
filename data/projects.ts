@@ -188,7 +188,7 @@ export const projects: Project[] = [
     shortDesc:
       "An all-in-one business workspace for freelancers, from the first quote to the final receipt.",
     fullDesc:
-      "Clients, quotes, contracts, projects, time tracking, invoices, payments and receipts in one place, with a passwordless client portal and an iOS and Android app. A TypeScript monorepo: NestJS API with a BullMQ worker, Next.js web app, Expo mobile app, PostgreSQL with Drizzle, and permission-based roles.",
+      "Clients, quotes, contracts, projects, time tracking, invoices, payments and cashbooks in one place, with a passwordless client portal and an iPhone, iPad and Android app whose timer syncs live with the web. Live at billleaf.com. A TypeScript monorepo: NestJS API with a BullMQ worker, Next.js web app, Expo mobile app, PostgreSQL with Drizzle, and permission-based roles.",
     category: "full-stack",
     tags: [
       "TypeScript",
@@ -203,7 +203,9 @@ export const projects: Project[] = [
     featured: true,
     links: {
       github: "https://github.com/mixin27/billleaf",
-      live: "https://billleaf-docs.vercel.app",
+      live: "https://billleaf.com",
+      appStore: "https://apps.apple.com/us/app/billleaf/id6841449930",
+      playStore: "https://play.google.com/store/apps/details?id=com.billleaf.app",
     },
     image: "/images/projects/billleaf/logo.png",
   },

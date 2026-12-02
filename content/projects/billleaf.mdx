@@ -1,10 +1,12 @@
 ---
 title: "Billleaf"
-description: "An all-in-one business workspace for freelancers: clients, quotes, contracts, projects, time, invoices, payments and receipts in one place, with a client portal and an iOS and Android app. A TypeScript monorepo with a NestJS API, a Next.js web app and an Expo mobile app."
+description: "An all-in-one business workspace for freelancers: clients, quotes, contracts, projects, time, invoices, payments and books in one place, with a client portal and an iPhone, iPad and Android app. Live at billleaf.com. A TypeScript monorepo with a NestJS API, a Next.js web app and an Expo mobile app."
 date: "2026-11-14"
-tech: ["TypeScript", "Next.js", "React", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "Better Auth", "BullMQ", "Valkey", "TanStack Query", "Zustand", "Zod", "Expo", "React Native", "Playwright"]
+tech: ["TypeScript", "Next.js", "React", "NestJS", "Fastify", "PostgreSQL", "Drizzle", "Better Auth", "BullMQ", "Valkey", "TanStack Query", "Zustand", "Zod", "Expo", "React Native", "Server-Sent Events", "Playwright"]
 github: "https://github.com/mixin27/billleaf"
-live: "https://billleaf-docs.vercel.app"
+live: "https://billleaf.com"
+appStore: "https://apps.apple.com/us/app/billleaf/id6841449930"
+playStore: "https://play.google.com/store/apps/details?id=com.billleaf.app"
 status: "in-progress"
 image: "/images/projects/billleaf/logo.png"
 ---
@@ -13,8 +15,8 @@ image: "/images/projects/billleaf/logo.png"
 
 <div align="center">
 
-| [GitHub](https://github.com/mixin27/billleaf) | [Documentation](https://billleaf-docs.vercel.app) |
-| --- | --- |
+| [Website](https://billleaf.com) | [App Store](https://apps.apple.com/us/app/billleaf/id6841449930) | [Google Play](https://play.google.com/store/apps/details?id=com.billleaf.app) | [GitHub](https://github.com/mixin27/billleaf) | [Documentation](https://docs.billleaf.com) |
+| --- | --- | --- | --- | --- |
 
 [Overview](#-overview) • [Screenshots](#-screenshots) • [Features](#-features) • [Architecture](#%EF%B8%8F-architecture) • [Engineering](#-engineering-highlights)
 
@@ -34,7 +36,7 @@ Client → Quote → Contract → Project → Time → Invoice → Payment → R
 
 An accepted quote becomes a contract, a project or an invoice. Billable time and expenses turn into invoice lines. Recording a payment issues a receipt. Clients answer quotes, sign contracts and see their invoices in a portal, and the mobile app covers the work done away from a desk: the timer, receipts for expenses, and getting paid.
 
-It's an open-source project I'm building on my own: the API, the web app, the mobile app, the docs site and the end-to-end tests.
+It's an open-source project I'm building on my own: the API, the web app, the mobile app, the docs site and the end-to-end tests. The web app is live at [billleaf.com](https://billleaf.com), and the mobile app is on the [App Store](https://apps.apple.com/us/app/billleaf/id6841449930) and [Google Play](https://play.google.com/store/apps/details?id=com.billleaf.app).
 
 ---
 
@@ -42,25 +44,31 @@ It's an open-source project I'm building on my own: the API, the web app, the mo
 
 ### Web app
 
-From a demo workspace in the web app.
+From the same demo workspace, in the web app.
 
-![Home dashboard with what's outstanding, time this week and project budgets](/images/projects/billleaf/screenshots/web_01_dashboard.png)
+![Home with what's outstanding and overdue, time this week, payments received and a running timer](/images/projects/billleaf/screenshots/web_01_dashboard.png)
 
-![An issued invoice with a credit note and refunded payments](/images/projects/billleaf/screenshots/web_02_invoice.png)
+![A part-paid invoice with its payment and the amount still due](/images/projects/billleaf/screenshots/web_02_invoice.png)
 
-![A project with its time, costs, budget and task board](/images/projects/billleaf/screenshots/web_03_project.png)
+![A project with its time, billable amount, profit and task board](/images/projects/billleaf/screenshots/web_03_project.png)
 
-![Profit and loss, expenses by category and a tax summary](/images/projects/billleaf/screenshots/web_04_reports.png)
+![A cashbook with cash in and out and a running balance](/images/projects/billleaf/screenshots/web_04_cashbook.png)
+
+![The time tracker with a running timer and the week's entries](/images/projects/billleaf/screenshots/web_05_time.png)
 
 ### Mobile app
 
-From the iOS app, with the same demo workspace.
+From the Android app, with the demo workspace used for the store listings.
 
 <div align="center">
 
-| Time | Invoice | Client | Project |
+| Home | Timer | Invoice time | Cashbook |
 | --- | --- | --- | --- |
-| ![The timer and a day's time entries](/images/projects/billleaf/screenshots/mobile_01_time.png) | ![An invoice with record payment, share PDF and email](/images/projects/billleaf/screenshots/mobile_02_invoice.png) | ![A client with what they owe, their invoices and projects](/images/projects/billleaf/screenshots/mobile_03_client.png) | ![A project with tasks, time and budget](/images/projects/billleaf/screenshots/mobile_04_project.png) |
+| ![Home with cash on hand, quick actions and a running timer](/images/projects/billleaf/screenshots/app_01-home.png) | ![A running timer for a project task](/images/projects/billleaf/screenshots/app_02-timer.png) | ![Picking tracked hours to invoice, with the total](/images/projects/billleaf/screenshots/app_04-invoice-time.png) | ![A cashbook with cash in and out by category](/images/projects/billleaf/screenshots/app_05-book.png) |
+
+| Invoices | Client | Week | Edit Home |
+| --- | --- | --- | --- |
+| ![Invoices by status with what's overdue](/images/projects/billleaf/screenshots/app_07-invoices.png) | ![A client with what they owe, their invoices and projects](/images/projects/billleaf/screenshots/app_06-client.png) | ![The week's time entries by day](/images/projects/billleaf/screenshots/app_08-time.png) | ![Arranging the Home sections by dragging them](/images/projects/billleaf/screenshots/app_09-edit-home.png) |
 
 </div>
 
@@ -73,11 +81,13 @@ From the iOS app, with the same demo workspace.
 - **Clients** with contacts, a primary contact for documents, and their full history
 - **Quotes** that clients accept or decline online, then turn into a contract, a project or an invoice
 - **Contracts** from templates, signed by the client in the portal
+- **Portfolio page**: a public page of your best work to share with new clients
 
 ### 🗂️ Work
 
 - **Projects** with hourly, fixed-price or non-billable billing, time and money estimates, and a task board
-- **Time tracking**: a timer, a week calendar you drag on, a weekly timesheet, favourites, tags, CSV import
+- **Time tracking**: a timer that follows you live between the web and your phone, a week calendar you drag on, a weekly timesheet, favourites, tags, CSV import
+- **Shared time reports**: a link that shows a client the hours worked, with or without amounts, and a Time tab in their portal
 - **Rates and costs** per workspace, member, project and task, so each project shows its billable amount, cost and profit
 - **Time rules**: rounding, a lock date for closed periods, and timesheet approvals for teams
 
@@ -86,10 +96,12 @@ From the iOS app, with the same demo workspace.
 - **Invoices** in any currency, with taxes, PDFs, email delivery, payment reminders and recurring schedules
 - **Credit notes** for corrections: issued documents are never edited
 - **Payments and receipts**: recording a payment issues a numbered receipt that can be emailed to the client
+- **Ways to pay**: bank, mobile wallet or crypto wallet details on every invoice; for crypto, the client sends the transaction hash and you check it on the network's explorer
 - **Client portal**: clients sign in with an emailed link (no password) to accept or decline quotes, sign contracts, download PDFs and send proof of payment
 
 ### 📒 Books
 
+- **Cashbooks** for the studio, home or a project, with cash in and out, categories, reports and a CSV import
 - **Expenses** with receipt photos, billable to a client and rebilled on their next invoice
 - **Reports**: profit and loss by month, expenses by category, and a tax summary
 
@@ -99,12 +111,15 @@ From the iOS app, with the same demo workspace.
 - **Plans** (Free, Pro, Team) with limits checked in one place
 - **API keys** for the REST API, **signed webhooks**, CSV and PDF exports, and an audit log
 
-### 📱 Mobile app (iOS and Android)
+### 📱 Mobile app (iPhone, iPad and Android)
 
-- The timer and today's time, editable entries, and a reminder when a timer has been running too long
-- Invoices: record a payment, share the PDF, email the invoice or a receipt
-- Clients and projects: what each client owes, call or email them, start a timer on a project or a task, tick tasks off, invoice unbilled time
-- Expenses with a receipt photo from the camera
+- **Home** with cash on hand, what you're owed and what needs you, arranged by dragging sections and filtered by book and period
+- **The timer** in one tap, on the Lock Screen and in the Dynamic Island, in sync with the web, and working offline
+- **Invoices and quotes** written on the phone, and tracked hours turned into an invoice with a live preview of the total
+- **Getting paid**: record a payment, share the PDF, email the invoice or a receipt, confirm a client's proof of payment
+- **Books and expenses**: cash in and out, and receipt photos from the camera
+- **Notifications** when a quote is accepted, a contract signed or a payment arrives
+- Light and dark mode, large text, screen reader support, and deleting your account in the app
 
 ---
 
@@ -136,11 +151,12 @@ billleaf/
 | **API** | NestJS on Fastify, Drizzle ORM, PostgreSQL, Better Auth, Zod DTOs, OpenAPI |
 | **Background jobs** | BullMQ on Valkey: emails, PDFs, webhooks, recurring invoices and reminders |
 | **Web** | Next.js (App Router), React, shadcn/ui, TanStack Query, Zustand, React Hook Form |
-| **Mobile** | Expo, React Native, Expo Router, TanStack Query, Zustand, expo-notifications |
+| **Mobile** | Expo, React Native, Expo Router, TanStack Query, Zustand, expo-notifications, Live Activities |
+| **Realtime** | Server-Sent Events over Valkey pub/sub, with silent pushes for apps in the background |
 | **Files** | S3-compatible storage (SeaweedFS locally, Cloudflare R2 in production) |
 | **Docs** | Fumadocs, with the API reference generated from the OpenAPI spec |
 | **Testing** | Vitest unit and integration tests, Playwright end-to-end journeys, CI on GitHub Actions |
-| **Deployment** | Docker images built in CI and run on a VPS with Dokploy, promoted to production after an approval; the docs site on Vercel |
+| **Deployment** | Docker images built in CI and run on a VPS with Dokploy, promoted to production after an approval; the docs site on Vercel; the mobile app built with EAS |
 
 ---
 
@@ -173,6 +189,10 @@ The API's Zod schemas produce its OpenAPI spec, which generates a typed client u
 ### A mobile app that shares the session safely
 
 The Expo app signs in through Better Auth's native support: the session cookie lives in the device keychain and is sent with each request, and the API only trusts the app's own URL scheme. The timer runs on the server, so it keeps counting when the phone is locked or the timer was started on the web. A local notification reminds you about a timer left running, rescheduled whenever the timer or the setting changes.
+
+### A timer that follows you between devices
+
+Start the timer on the web and it's running on your phone a moment later; stop it on the phone and the web stops too. Each change is published on a per-user Valkey channel, and every API instance keeps one subscriber that fans events out to that user's open Server-Sent Events streams, so a thousand open tabs cost one Redis connection per instance, not a thousand. Events carry the timer's new state, which the apps write straight into their query cache with no refetch. When the phone app is in the background, a silent push updates the Lock Screen notification and the Live Activity instead. Changes made offline wait in a queue and publish when they reach the server.
 
 ### Tested end to end
 
