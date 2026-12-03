@@ -206,6 +206,7 @@ export const projects: Project[] = [
       live: "https://billleaf.com",
       appStore: "https://apps.apple.com/us/app/billleaf/id6841449930",
       playStore: "https://play.google.com/store/apps/details?id=com.billleaf.app",
+      releases: "https://github.com/mixin27/billleaf/releases/latest",
     },
     image: "/images/projects/billleaf/logo.png",
   },
