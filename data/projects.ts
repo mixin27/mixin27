@@ -213,6 +213,20 @@ export const projects: Project[] = [
 
   // ── MORE PROJECTS ─────────────────────────────────────────
   {
+    id: "beads",
+    slug: "beads",
+    name: "Beads",
+    shortDesc:
+      "A calm, offline tally counter for iPhone and Android: tap anywhere to count, eyes closed.",
+    fullDesc:
+      "Replaces a string of beads or a hand clicker with the whole screen as the button, haptic ticks and a pulse at the target, plus several named counters, rounds, timed sessions, step-by-step routines, history and streaks. Every tap is saved in one SQLite transaction, and nothing leaves the phone. Flutter with Riverpod, go_router and Drift.",
+    category: "flutter",
+    tags: ["Flutter", "Riverpod", "Drift", "offline-first", "haptics", "design-system"],
+    featured: false,
+    links: {},
+    image: "/images/projects/beads/logo.png",
+  },
+  {
     id: "coar-collector-app",
     slug: "coar-collector-app",
     name: "Collector App (COAR)",

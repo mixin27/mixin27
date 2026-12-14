@@ -1,0 +1,145 @@
+---
+title: "Beads"
+description: "A calm, offline tally counter for iPhone and Android that replaces a string of beads or a hand clicker: tap anywhere to count, eyes closed, with rounds, timed sessions, step-by-step routines, history and streaks. Every tap is saved the moment it happens, and nothing ever leaves the phone."
+date: "2026-12-13"
+tech: ["Flutter", "Dart", "Riverpod", "GoRouter", "Drift", "SQLite", "wakelock_plus", "intl"]
+status: "in-progress"
+image: "/images/projects/beads/logo.png"
+---
+
+![Beads: a quiet counter. Tap anywhere, eyes closed.](/images/projects/beads/beads-banner.png)
+
+<div align="center">
+
+| [Privacy policy](/apps/beads/privacy) |
+| --- |
+
+[Overview](#-overview) • [Screenshots](#-screenshots) • [Features](#-features) • [Engineering](#-engineering-highlights) • [Architecture](#%EF%B8%8F-architecture)
+
+</div>
+
+---
+
+## 📱 Overview
+
+People count repetitions on a string of beads or a small ring clicker: a set number of recitations, breaths or reps, often with their eyes closed. The physical counters are good at one thing and forget everything else. Lose your place, and the count is gone; switch to a second practice, and you need a second counter.
+
+**Beads** puts that counter on the phone without making it fiddly. The whole screen is the button, so you can count without looking, and the phone answers with a light tick on each count and a stronger pulse when you reach your target. On top of that it does what a clicker can't: several named counters, rounds that restart on their own, timed sessions, routines that run several targets in order, and a history with streaks.
+
+It's an app I designed and built on my own, from the design system and clickable prototype to the code and the store listing. It works fully offline, with no account, analytics or ads, and it's on its way to the App Store and Google Play.
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+
+| Counter | Bead view | Routine | History |
+| --- | --- | --- | --- |
+| ![Counter](/images/projects/beads/screenshots/01_counter.png) | ![Bead view](/images/projects/beads/screenshots/02_beads.png) | ![Routine](/images/projects/beads/screenshots/03_routine.png) | ![History](/images/projects/beads/screenshots/04_history.png) |
+
+| Routine summary | Counters | Light theme |
+| --- | --- | --- |
+| ![Routine summary](/images/projects/beads/screenshots/05_summary.png) | ![Counters](/images/projects/beads/screenshots/06_counters.png) | ![Light theme](/images/projects/beads/screenshots/07_light.png) |
+
+</div>
+
+---
+
+## ✨ Features
+
+### 👆 Counting without looking
+
+- The whole screen counts; a light haptic tick on each tap and a stronger pulse at the target
+- A **progress ring** or a **string of beads** that slides one bead per tap
+- Targets of 33, 99, 100 or 108, or any number up to 100,000; rounds restart on their own or keep counting
+- Undo, a confirmed reset, and a **lock** that keeps the edge controls out of the way while taps still count
+- Keep-awake while the counter is open, and a left-handed layout
+
+### ⏱️ Sessions
+
+- A session starts on the **first tap**, with no Start button to find with your eyes closed
+- A timer chip and a Finish button; Finish shows the count, rounds, active time and the day's total
+- Leaving the app pauses the timer; coming back asks whether to continue or finish
+
+### 🪜 Routines
+
+- Several steps in order, like 33, 33 and 34, counted as **one session**
+- Each step holds at its target, then the next tap moves on, with a distinct haptic and a "next" cue
+- Skip a step or finish early; the summary lists every step
+
+### 📊 History
+
+- Current and best **streaks**, today, this week and all time
+- A month calendar of the days you counted, and every session with its count and time
+- Stats and a 14-day chart for each counter
+
+### 🌙 Calm by design
+
+- Soft dark and light themes from one token set, sentence-case copy with no exclamation marks
+- Three welcome cards on first launch that end with your first counter
+- Offline, private, and screen-reader friendly
+
+---
+
+## 🧠 Engineering Highlights
+
+### A count that can't be lost
+
+The live count is never held only in memory. Every tap writes the counter's state and that day's total in **one SQLite transaction**, queued so taps stay in order even at full speed, and the session row is updated in the same write. Force-quit the app, restart the phone or run out of battery mid-round, and the count is where you left it. Tests check that saved counts survive a reopen and that a session left running by a killed app comes back paused.
+
+### Sessions that survive interruptions
+
+A session is a small state machine (active, paused, finished) with its active time kept as a running clock, so time spent away from the app never counts. Leaving the app pauses it; if the app is killed instead, the next launch finds the open session, pauses it at its last tap and asks whether to continue. Sessions left for more than 12 hours finish on their own at their last tap rather than inflating the time.
+
+### Routines as a pure state machine
+
+A routine run is a plain Dart value with no Flutter or database inside: steps, counts per step, and the rule that a step **holds at its target** and the next tap moves on. Undo takes back taps on the current step (and un-finishes a step that just reached its target), skip moves forward, and the run is rebuilt from saved step rows after a restart. Because it's pure, the rules are tested directly, and the counter screen only renders what the run says.
+
+### Haptics as part of the design system
+
+The design system ("Calm") defines haptics alongside colours and motion: a light tick per tap, a soft double for undo, a success pattern at the target, a heavy one for reset, each scaled by the user's Off, Light or Strong setting. Motion follows the reduce-motion setting, and every control has a 44 pt touch target.
+
+### Schema migrations with tests
+
+The database went from one table to sessions, then routines, across three schema versions. Each migration is written by hand and tested by opening a database created at the older version, so people updating keep their counts and history.
+
+---
+
+## 🏗️ Architecture
+
+A single Flutter app, organised by feature, with the database behind repositories and state in Riverpod notifiers.
+
+```text
+lib/
+├── app/                  # App, router (go_router) and the bottom-nav shell
+├── design_system/        # Calm tokens, theme, haptics and widgets (ring, beads, chips)
+├── data/                 # Drift database, migrations and repositories
+├── features/
+│   ├── counter/          # The full-screen counter and its controller
+│   ├── counters/         # List, editor sheet, switcher
+│   ├── sessions/         # Session clock, summary and resume sheets
+│   ├── routines/         # Pure routine run, list and editor
+│   ├── history/          # Streaks, calendar, sessions and counter stats
+│   ├── settings/         # Settings and archived counters
+│   └── onboarding/       # First-launch cards
+└── l10n/                 # ARB strings and generated localizations
+```
+
+### Stack
+
+| Area | Technology |
+| :--- | :--- |
+| **App** | Flutter, Dart 3, a custom token-based design system |
+| **State** | Riverpod 3 notifiers and stream providers |
+| **Navigation** | go_router with a stateful shell for the tabs |
+| **Local data** | Drift on SQLite, with hand-written, tested migrations |
+| **Device** | Haptic feedback, wakelock_plus for keep-awake |
+| **Localization** | Flutter gen-l10n with ARB files |
+| **Quality** | Widget and unit tests, GitHub Actions for format, analyze, test and an Android build |
+
+---
+
+## 🔗 Links
+
+- **Privacy policy**: [kyawzayartun.com/apps/beads/privacy](/apps/beads/privacy)
